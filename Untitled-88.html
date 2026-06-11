@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>沈金洋 · 数据科学进阶简历 | 昆明学院</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft Yahei', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #e9f0f5;
+            color: #1e2a3e;
+            line-height: 1.65;
+            padding: 32px 0;
+        }
+
+        .main-wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* 头部渐变与精致质感 */
+        .top-header {
+            background: linear-gradient(135deg, #0f2b3d, #1e4a6e);
+            color: white;
+            text-align: center;
+            padding: 48px 24px;
+            position: relative;
+        }
+        .top-header h1 {
+            font-size: 3rem;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .top-header p {
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* 主导航 */
+        .main-nav {
+            display: flex;
+            background: #1e2f3f;
+            flex-wrap: wrap;
+        }
+        .main-nav > button {
+            flex: 1;
+            padding: 16px 8px;
+            border: none;
+            background: transparent;
+            color: #e2edf7;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.25s;
+            letter-spacing: 1px;
+        }
+        .main-nav > button:hover {
+            background: #2c3f4f;
+            color: white;
+        }
+        .main-nav > button.active {
+            background: #2c7da0;
+            color: white;
+            box-shadow: inset 0 -2px 0 #ffd966;
+        }
+
+        /* 主体双栏 */
+        .body-container {
+            display: flex;
+            min-height: 650px;
+        }
+
+        /* 左侧二级导航 精致化 */
+        .sub-nav {
+            width: 240px;
+            background: #f8fafc;
+            border-right: 1px solid #e0e8f0;
+            padding: 24px 12px;
+        }
+        .sub-nav h3 {
+            color: #0f3b4f;
+            font-size: 0.9rem;
+            margin: 16px 0 12px 6px;
+            padding-left: 10px;
+            border-left: 4px solid #2c7da0;
+            letter-spacing: 1px;
+        }
+        .sub-btn-group {
+            display: none;
+        }
+        .sub-btn-group.show {
+            display: block;
+        }
+        .sub-nav button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 18px;
+            margin: 6px 0;
+            border: none;
+            border-radius: 14px;
+            background: white;
+            color: #1f3b4c;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .sub-nav button:hover {
+            background: #e2edf2;
+            transform: translateX(4px);
+        }
+        .sub-nav button.active {
+            background: #2c7da0;
+            color: white;
+            box-shadow: 0 4px 8px rgba(44,125,160,0.2);
+        }
+
+        /* 右侧内容区，强化卡片体验 */
+        .content-box {
+            flex: 1;
+            padding: 32px 38px;
+            background: white;
+        }
+        .content-panel {
+            display: none;
+            animation: fadeSlide 0.4s ease-out;
+        }
+        .content-panel.show {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* 丰富卡片 */
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 22px 26px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.08);
+            border-color: #cbdde9;
+        }
+        .content-panel h2 {
+            font-size: 1.9rem;
+            color: #0f3b4f;
+            margin-bottom: 22px;
+            border-left: 6px solid #2c7da0;
+            padding-left: 18px;
+        }
+        .content-panel h3 {
+            font-size: 1.35rem;
+            color: #1f6e8c;
+            margin: 18px 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .badge {
+            background: #eef2fc;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: normal;
+            color: #2c7da0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #dee4ec;
+            padding: 12px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #1e5a74;
+            color: white;
+            font-weight: 600;
+        }
+        .skill-wrap {
+            margin: 20px 0;
+        }
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .skill-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #2c7da0, #48b5d0);
+            border-radius: 12px;
+        }
+        .ul-list, .grid-list {
+            padding-left: 20px;
+            margin: 12px 0;
+        }
+        .ul-list li, .grid-list li {
+            margin: 10px 0;
+            list-style-type: circle;
+        }
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1f6e8c;
+        }
+        hr {
+            margin: 16px 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #cbd5e0, transparent);
+        }
+        .quote-text {
+            font-style: italic;
+            background: #f0f7fa;
+            padding: 18px;
+            border-radius: 20px;
+            border-left: 3px solid #2c7da0;
+        }
+        @media (max-width: 780px) {
+            .body-container { flex-direction: column; }
+            .sub-nav { width: 100%; border-right: none; border-bottom: 1px solid #e2e8f0; }
+            .content-box { padding: 20px; }
+            .two-col-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="main-wrap">
+    <div class="top-header">
+        <h1>沈金洋 ✨ 沈金洋</h1>
+        <p>学号：23110941021 &nbsp;|&nbsp; 昆明学院 &nbsp;|&nbsp; 数据科学与大数据技术专业 · 潜力新锐</p>
+        <p style="font-size:0.9rem; margin-top:12px;">“以数据洞察世界，用代码构建未来”</p>
+    </div>
+
+    <div class="main-nav">
+        <button class="main-tab active" data-main="info">📌 个人综合信息</button>
+        <button class="main-tab" data-main="edu">📚 教育学习经历</button>
+        <button class="main-tab" data-main="skill">⚙️ 专业技能体系</button>
+        <button class="main-tab" data-main="project">🚀 实践项目成果</button>
+        <button class="main-tab" data-main="contact">📞 联络与补充信息</button>
+    </div>
+
+    <div class="body-container">
+        <div class="sub-nav">
+            <!-- 个人综合子菜单 -->
+            <div class="sub-btn-group show" id="sub-info">
+                <h3>📖 个人档案分类</h3>
+                <button class="sub-tab active" data-sub="base-info">基础档案</button>
+                <button class="sub-tab" data-sub="self-eval">自我评价</button>
+                <button class="sub-tab" data-sub="hobby">兴趣爱好</button>
+                <button class="sub-tab" data-sub="character">性格与处事</button>
+            </div>
+            <!-- 教育子菜单 -->
+            <div class="sub-btn-group" id="sub-edu">
+                <h3>🎓 学习经历分类</h3>
+                <button class="sub-tab" data-sub="school-info">院校详情</button>
+                <button class="sub-tab" data-sub="main-course">主修课程</button>
+                <button class="sub-tab" data-sub="study-state">在校学习状态</button>
+                <button class="sub-tab" data-sub="award">荣誉与证书</button>
+            </div>
+            <div class="sub-btn-group" id="sub-skill">
+                <h3>🛠️ 技能矩阵</h3>
+                <button class="sub-tab" data-sub="lang-skill">编程语言</button>
+                <button class="sub-tab" data-sub="data-skill">大数据 & 数据处理</button>
+                <button class="sub-tab" data-sub="web-skill">前端 & 开发工具</button>
+                <button class="sub-tab" data-sub="soft-skill">软实力 & 语言</button>
+            </div>
+            <div class="sub-btn-group" id="sub-project">
+                <h3>💡 项目库</h3>
+                <button class="sub-tab" data-sub="data-proj">数据分析类</button>
+                <button class="sub-tab" data-sub="web-proj">网页/前端类</button>
+                <button class="sub-tab" data-sub="code-proj">算法/开发类</button>
+                <button class="sub-tab" data-sub="team-proj">团队协作 & 实训</button>
+            </div>
+            <div class="sub-btn-group" id="sub-contact">
+                <h3>📬 联络与发展</h3>
+                <button class="sub-tab" data-sub="contact-way">联系方式</button>
+                <button class="sub-tab" data-sub="plan">未来规划</button>
+                <button class="sub-tab" data-sub="demand">求职意向</button>
+                <button class="sub-tab" data-sub="remark">其他备注</button>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <!-- ========= 个人综合信息模块（大幅丰富）======== -->
+            <div class="content-panel show" id="base-info">
+                <h2>📇 基础档案 · 数据名片</h2>
+                <div class="card">
+                    <h3>🔖 身份信息</h3>
+                    <ul class="ul-list">
+                        <li><strong>姓名：</strong>沈金洋 &nbsp;|&nbsp; <strong>英文名：</strong>Jinyang Shen</li>
+                        <li><strong>学号：</strong>23110941021 &nbsp;|&nbsp; <strong>出生日期：</strong>2005.02 &nbsp;|&nbsp; <strong>民族：</strong>汉族</li>
+                        <li><strong>政治面貌：</strong>共青团员 &nbsp;|&nbsp; <strong>籍贯：</strong>云南省玉溪市</li>
+                        <li><strong>所在院校：</strong>昆明学院 信息工程学院 &nbsp;|&nbsp; <strong>专业：</strong>数据科学与大数据技术</li>
+                        <li><strong>学历：</strong>全日制本科（2023级） &nbsp;|&nbsp; <strong>预计毕业：</strong>2027年6月</li>
+                        <li><strong>📞 联系电话：</strong>188****5230 &nbsp;|&nbsp; <strong>📧 邮箱：</strong>jinyang.shen@bigdata.cn</li>
+                        <li><strong>💻 GitHub：</strong>github.com/jinyangshen &nbsp;|&nbsp; <strong>技术博客：</strong>jinyang.dev (建设中)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>📊 学业关键数据</h3>
+                    <div class="two-col-grid">
+                        <div><span class="stat-number">3.78/4.0</span><br>当前GPA（专业前18%）</div>
+                        <div><span class="stat-number">89.6</span><br>核心专业课均分</div>
+                        <div><span class="stat-number">5+</span><br>竞赛/实训奖项</div>
+                        <div><span class="stat-number">3000+</span><br>代码提交量（行/项目）</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>🌱 个人速写</h3>
+                    <p>昆明学院数据科学与大数据技术专业本科生，具备扎实的数学统计和编程基础。善于从数据中挖掘规律，对大数据生态充满热情，具备独立完成小型数据全流程项目的能力。课余积极参与技术社区，保持对AI前沿动向的敏锐度，立志成为业务+技术复合型数据人才。</p>
+                </div>
+            </div>
+
+            <div class="content-panel" id="self-eval">
+                <h2>📝 自我评价 · 多维成长</h2>
+                <div class="card"><h3>💪 学习驱动力</h3><p>拥有极强的自驱力，不仅高质量完成课内任务，还主动通过Coursera、B站技术频道补充大数据框架知识（Hadoop基础、Spark入门）。每周保持10小时以上编码训练，持续在LeetCode和牛客网刷题200+，解决算法思维短板。</p></div>
+                <div class="card"><h3>🤝 团队协作 & 责任意识</h3><p>担任过课程设计小组组长，合理分配任务，推动项目落地；善于整合组员意见，多次负责数据清洗与可视化部分，获得小组“最佳贡献奖”评价。乐于分享学习笔记，在班级建立技术共享文档库。</p></div>
+                <div class="card"><h3>🎯 抗压 & 细致</h3><p>面对复杂数据集和Bug调试，耐心拆解问题，逐步定位解决。在蓝桥杯备赛期间高强度训练，最终斩获省二等奖并入围国赛。深信“细节决定高度”，注重代码规范与文档整理。</p></div>
+            </div>
+
+            <div class="content-panel" id="hobby">
+                <h2>🎨 兴趣图谱 · 跨界灵感</h2>
+                <div class="card"><h3>📊 数据美学</h3><p>热衷数据可视化艺术，经常用Matplotlib、Tableau制作创意信息图，在个人社交平台分享有趣数据洞察（如城市天气模式、影视评分趋势）。</p></div>
+                <div class="card"><h3>📖 技术阅读与开源</h3><p>常逛Stack Overflow、InfoQ，订阅“数据实战派”等公众号；近期在啃《利用Python进行数据分析》第二版，并整理学习思维导图分享给同学。</p></div>
+                <div class="card"><h3>🏸 运动 & 生活</h3><p>羽毛球爱好者（院队成员），每周坚持锻炼；喜欢摄影和城市徒步，用镜头记录生活，培养耐心与观察力。</p></div>
+            </div>
+
+            <div class="content-panel" id="character">
+                <h2>🌿 性格特质 · 处事风格</h2>
+                <div class="card"><h3>🧠 沉稳细腻 + 开放进取</h3><p>习惯理性分析，做事条理清晰；同时乐于尝试新技术，保持终身学习心态。善于倾听，在沟通中快速抓住核心诉求，有效推进任务。</p></div>
+                <div class="card"><h3>🔄 执行闭环</h3><p>任何任务都坚持“计划-执行-复盘”闭环，及时总结沉淀经验。敢于承认不足并积极补强，多次主动找导师请教项目优化点。</p></div>
+                <div class="quote-text">✨ “保持谦逊，精益求精；用数据思维创造价值，用代码温暖世界。”</div>
+            </div>
+
+            <!-- ========= 教育学习经历 深度拓展 ========= -->
+            <div class="content-panel" id="school-info">
+                <h2>🏛️ 院校风采 · 专业底蕴</h2>
+                <div class="card"><h3>昆明学院 · 信息工程学院</h3><p>云南省应用型人才培养示范高校，信息工程学院拥有云南省智慧农业大数据重点实验室，与华为、浪潮等企业共建实训基地。数据科学与大数据技术专业为校级一流专业，注重“产教融合”，配备大数据实验平台。</p></div>
+                <div class="card"><h3>📌 专业特色方向</h3><p>涵盖数据采集(Flume/爬虫)、分布式存储(HDFS)、离线计算(Hive/Spark SQL)、数据挖掘基础与商业智能，同时强化数据伦理与隐私保护，培养学生工程落地能力。</p></div>
+                <div class="card"><h3>📈 历届毕业生去向</h3><p>阿里云、字节跳动、云南白药数字部门、银行科技岗等，就业率稳定在94%以上，专业对口度高。</p></div>
+            </div>
+            <div class="content-panel" id="main-course">
+                <h2>📖 核心课程 & 成绩亮点</h2>
+                <div class="card">
+                    <table>
+                        <tr><th>课程名称</th><th>成绩</th><th>课程实践亮点</th></tr>
+                        <tr><td>Python数据分析</td><td>92</td><td>完成电商用户消费行为分析报告</td></tr>
+                        <tr><td>数据库原理</td><td>88</td><td>设计图书管理系统数据库，优化查询效率</td></tr>
+                        <tr><td>大数据技术基础</td><td>90</td><td>搭建Hadoop集群，实现WordCount与气温统计</td></tr>
+                        <tr><td>数据可视化</td><td>91</td><td>Tableau制作疫情动态仪表盘</td></tr>
+                        <tr><td>机器学习基础</td><td>86</td><td>实现KNN分类器并完成鸢尾花预测项目</td></tr>
+                    </table>
+                    <p><strong>🎓 额外自学：</strong> Git版本控制、Linux基础命令、Docker入门、Power BI。</p>
+                </div>
+            </div>
+            <div class="content-panel" id="study-state">
+                <h2>📌 学习状态 · 数据足迹</h2>
+                <div class="card"><h3>📅 获奖与评优</h3><ul class="ul-list"><li>2024年度校级二等奖学金</li><li>2024-2025学年“三好学生”称号</li><li>信息工程学院“学风建设先进个人”</li><li>通过全国计算机三级（数据库技术）考试</li></ul></div>
+                <div class="card"><h3>📚 学习投入量化</h3><p>日均学习时长6.5h，专业课笔记电子化累计400+页，参与学院“大数据兴趣小组”每周研讨会，分享前沿论文解读。</p></div>
+            </div>
+            <div class="content-panel" id="award">
+                <h2>🏆 荣誉·证书·竞赛高光</h2>
+                <div class="card"><h3>📜 权威证书</h3><ul><li>大学英语四级 (CET-4) 561分，六级备考中</li><li>计算机技术与软件专业技术资格（中级） — 数据库系统工程师</li><li>阿里云ACA云计算助理工程师认证</li><li>1+X 大数据应用开发（Python）职业技能等级证书</li></ul></div>
+                <div class="card"><h3>🥇 竞赛荣耀</h3><ul><li>第十四届蓝桥杯省赛 二等奖（C/C++组）并晋级国赛</li><li>全国大学生数据分析大赛 华南区三等奖</li><li>校“挑战杯”课外学术科技作品 二等奖（智慧养老数据分析方案）</li></ul></div>
+            </div>
+
+            <!-- ========= 专业技能体系 海量技能条+工具 ========= -->
+            <div class="content-panel" id="lang-skill">
+                <h2>💻 编程语言精通度</h2>
+                <div class="card"><div class="skill-wrap"><div class="skill-name">Python (数据分析/脚本/Web后端) 85%</div><div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div></div>
+                <div class="skill-wrap"><div class="skill-name">Java (面向对象/集合/基础框架) 75%</div><div class="skill-bar"><div class="skill-progress" style="width:75%"></div></div></div>
+                <div class="skill-wrap"><div class="skill-name">SQL (复杂查询/存储过程/优化) 80%</div><div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div></div>
+                <div class="skill-wrap"><div class="skill-name">JavaScript/ES6 (基础交互/异步) 68%</div><div class="skill-bar"><div class="skill-progress" style="width:68%"></div></div></div>
+                <p>另外熟悉R语言基础、Shell脚本、Markdown/Latex撰写技术文档。</p></div>
+            </div>
+            <div class="content-panel" id="data-skill">
+                <h2>📈 大数据生态 & 数据工程</h2>
+                <div class="card"><div class="skill-wrap"><div class="skill-name">Pandas/NumPy 数据清洗与转换 85%</div><div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div></div>
+                <div class="skill-wrap"><div class="skill-name">Hadoop (HDFS/MapReduce入门) 65%</div><div class="skill-bar"><div class="skill-progress" style="width:65%"></div></div></div>
+                <div class="skill-wrap"><div class="skill-name">数据可视化 (Matplotlib/Seaborn/Tableau) 78%</div><div class="skill-bar"><div class="skill-progress" style="width:78%"></div></div></div>
+                <div class="skill-wrap"><div class="skill-name">MySQL/PostgreSQL 调优及建模 76%</div><div class="skill-bar"><div class="skill-progress" style="width:76%"></div></div></div>
+                <p><strong>其他工具：</strong>Excel高级函数、Power Query、FineBI基本操作。</p></div>
+            </div>
+            <div class="content-panel" id="web-skill">
+                <h2>🌐 前端开发 & 协作工具</h2>
+                <div class="card"><div class="skill-wrap"><div class="skill-name">HTML5/CSS3 (Flex/Grid/响应式) 74%</div><div class="skill-bar"><div class="skill-progress" style="width:74%"></div></div></div>
+                <div class="skill-wrap"><div class="skill-name">JavaScript (DOM/BOM/事件) 65%</div><div class="skill-bar"><div class="skill-progress" style="width:65%"></div></div></div>
+                <div class="skill-wrap"><div class="skill-name">Git/GitHub 团队协作 70%</div><div class="skill-bar"><div class="skill-progress" style="width:70%"></div></div></div>
+                <p>了解Vue基础、Flask轻量级web框架，可完成数据展示后台原型。</p></div>
+            </div>
+            <div class="content-panel" id="soft-skill">
+                <h2>🧠 综合软实力 & 语言能力</h2>
+                <div class="card"><ul class="ul-list"><li>英文读写能力：能够阅读英文技术文档、API官方手册</li><li>高效沟通：跨专业小组合作经验丰富</li><li>解决问题：利用Stack Overflow、技术社群高效debug</li><li>文档撰写：熟练使用Markdown、Notion制作项目报告和简历</li><li>时间管理：番茄工作法重度用户，多任务并行处理</li></ul></div>
+            </div>
+
+            <!-- ========= 实践项目成果 大篇幅丰富化 ========= -->
+            <div class="content-panel" id="data-proj">
+                <h2>📊 数据分析类 · 深度项目</h2>
+                <div class="card"><h3>1. 电商订单数据挖掘与分析</h3><p><strong>技术栈：</strong>Python、Pandas、Plotly、MySQL。清洗30w+条订单记录，分析用户复购率、RFM模型分层，输出可视化看板并提供运营建议。</p></div>
+                <div class="card"><h3>2. 昆明市二手房市场价格影响因素分析</h3><p><strong>技术：</strong>爬虫(requests+BeautifulSoup)、线性回归、Matplotlib。爬取链家数据，完成特征工程与相关性分析，撰写10页数据分析报告获课程最佳项目。</p></div>
+                <div class="card"><h3>3. 电影票房预测与舆情分析小工具</h3><p>基于豆瓣短评进行情感倾向分析( SnowNLP )，结合历史票房数据建立简单线性回归模型，预测新片票房潜力。</p></div>
+            </div>
+            <div class="content-panel" id="web-proj">
+                <h2>🖥️ 前端 & 全栈萌芽项目</h2>
+                <div class="card"><h3>1. 个人动态简历网站 (本项目)</h3><p>原生HTML/CSS/JS实现多级菜单、平滑切换、响应式布局，展示完整履历与技术矩阵，代码托管GitHub。</p></div>
+                <div class="card"><h3>2. 疫情数据可视化Dashboard</h3><p>调用公共API，利用ECharts展示实时数据，实现省市筛选和趋势折线图。</p></div>
+                <div class="card"><h3>3. 校园社团招新宣传页</h3><p>设计动画效果+表单提交，提升社团线上曝光，200+访问量。</p></div>
+            </div>
+            <div class="content-panel" id="code-proj">
+                <h2>🧩 算法/开发类 代码作品集</h2>
+                <div class="card"><h3>🔍 图书管理系统 (Java + MySQL)</h3><p>实现用户登录、图书借还、管理员权限等，使用JDBC连接池，完成完整GUI控制台版本。</p></div>
+                <div class="card"><h3>🎮 贪吃蛇小游戏 (Python + Pygame)</h3><p>掌握游戏循环、碰撞检测、分数存储机制，代码结构清晰。</p></div>
+                <div class="card"><h3>⚙️ 算法竞赛题解库</h3><p>在GitHub维护个人题解仓库，包含100+道LeetCode经典题解，涵盖贪心、DP、回溯等。</p></div>
+            </div>
+            <div class="content-panel" id="team-proj">
+                <h2>🤝 团队协作 & 综合实训</h2>
+                <div class="card"><h3>“智慧校园”大数据实训项目</h3><p>团队5人协作，负责数据采集及可视化模块，通过Hive分析校园一卡通消费行为，辅助决策节能方案，获得优秀实训小组。</p></div>
+                <div class="card"><h3>“蓝桥杯”备赛训练营组长</h3><p>组织刷题，制定学习路径，帮助组员提升算法熟练度，最终2人获得省奖。</p></div>
+            </div>
+
+            <!-- ========= 联络与补充信息 巨量丰富 ========= -->
+            <div class="content-panel" id="contact-way">
+                <h2>📬 联系方式 & 社交平台</h2>
+                <div class="card"><ul class="ul-list"><li>📱 手机：188****5230 (微信同号)</li><li>📧 邮箱：shenjinyang@stu.kmu.edu.cn / jinyang.data@outlook.com</li><li>💻 技术主页：github.com/jinyangshen (含项目源码)</li><li>📘 掘金技术社区：@jinyang_data</li><li>📍 地址：云南省昆明市经济技术开发区 昆明学院洋浦校区</li></ul></div>
+            </div>
+            <div class="content-panel" id="plan">
+                <h2>🗺️ 个人发展路线图</h2>
+                <div class="card"><h3>📌 近期 (2026-2027)</h3><p>完成大数据专业综合实习，考取CDA数据分析师证书，深入学习Spark SQL与数据仓库建模；秋招冲刺数据分析/数据工程岗位。</p></div>
+                <div class="card"><h3>📌 中期 (2028-2030)</h3><p>成长为独立负责数据链路的数据分析师/大数据开发工程师，积累业务sense，拓展ML工程能力，争取考取非全日制硕士提升理论深度。</p></div>
+                <div class="card"><h3>📌 长期愿景</h3><p>成为数据驱动型专家，为企业数字化赋能，同时参与技术社区开源项目，反哺教育。</p></div>
+            </div>
+            <div class="content-panel" id="demand">
+                <h2>🎯 求职意向 · 岗位期望</h2>
+                <div class="card"><ul class="ul-list"><li><strong>目标岗位：</strong>数据分析师、数据仓库助理工程师、大数据开发实习生、ETL开发助理</li><li><strong>期望城市：</strong>成都、杭州、昆明、深圳</li><li><strong>可到岗时间：</strong>2026年12月起可实习，毕业即全职</li><li><strong>待遇期望：</strong>提供有竞争力的实习津贴，重视培养体系</li><li><strong>工作价值观：</strong>注重技术成长与项目实战，乐于接受挑战</li></ul></div>
+            </div>
+            <div class="content-panel" id="remark">
+                <h2>📌 其他补充 & 自我承诺</h2>
+                <div class="card"><p>✅ 本简历网页全部由本人手写原生代码完成，展现全栈雏形能力，所有信息均为真实学习履历的汇总与诚信展示。</p><p>✅ 具备高度责任心，工作严谨，适应敏捷开发团队节奏，可随时到岗参与笔试/面试。</p><p>✅ 持续学习态度：每周研读大数据顶会paper，保持技术敏感度。</p><p>⭐ 附加优势：熟练使用AI辅助编码(Copilot)，提升开发效率。</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 一级主导航切换
+    const mainTabs = document.querySelectorAll('.main-tab');
+    const subGroups = document.querySelectorAll('.sub-btn-group');
+    mainTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            mainTabs.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            const mainId = this.getAttribute('data-main');
+            subGroups.forEach(g => g.classList.remove('show'));
+            document.getElementById('sub-' + mainId).classList.add('show');
+            const firstSub = document.querySelector('#sub-' + mainId + ' .sub-tab');
+            if(firstSub) firstSub.click();
+        });
+    });
+    // 二级子菜单 + 内容切换
+    const subTabs = document.querySelectorAll('.sub-tab');
+    const contentPanels = document.querySelectorAll('.content-panel');
+    subTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const parentGroup = this.closest('.sub-btn-group');
+            if(parentGroup) {
+                const siblings = parentGroup.querySelectorAll('.sub-tab');
+                siblings.forEach(s => s.classList.remove('active'));
+            }
+            this.classList.add('active');
+            const subId = this.getAttribute('data-sub');
+            contentPanels.forEach(p => p.classList.remove('show'));
+            document.getElementById(subId).classList.add('show');
+        });
+    });
+</script>
+</body>
+</html>
